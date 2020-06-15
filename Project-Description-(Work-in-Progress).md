@@ -23,24 +23,32 @@ The input to the solve function is hence
 
 ### An analysis of the level solving algorithm, its shortcomings, and potential alternative approaches to solving:
 
-Let us denote the size of the grid as **_g_**, the number of empty spots as **_m_** and the number of interactable objects (referred here on dgoQueue)  as **_n_**. This is a recursive function with a base case and a recursive case:
+Let us denote:
+
+* the size of the grid as **_g_**,
+
+* the number of empty spots as **_m_**
+
+* the number of interactable objects (referred here on dgoQueue)  as **_n_**.
+
+This is a recursive function with a base case and a recursive case:
 
 The base case occurs when the dgoQueue is empty, and light projection is done on the level to see if it is solved. This has a cost of **_c<sub>1</sub>_**.
 
 In the recursive case,
 
-We first remove an dynamic object from the dgoQueue (Cost: **_c<sub>2</sub>_**)
+1. We first remove an dynamic object from the dgoQueue (Cost: **_O(1)_**)
 
-We get a filtered list of valid spots, removing the invalid ones as much as possible (Cost: _**c<sub>3</sub>**_ * **_O(m)_**).
+2. We get a filtered list of valid spots, removing the invalid ones as much as possible (Cost: **_O(m)_**).
 
-We iterate through the list of valid empty spots,
+We iterate through the list of valid empty spots, steps 3-7 are part of this loop
 
-If the current empty spot already has a dynamic object, attempt to place it on the next one (Cost: **_c<sub>4</sub>_**)(because of the level design, there will always be a valid empty spot to place the dynamic object in) . Otherwise,
+3. If the current empty spot already has a dynamic object, attempt to place it on the next one (Cost: **_O(1)_**) (because of the level design, there will always be a valid empty spot to place the dynamic object in) . Otherwise,
 
-Track the light source if it is one (Cost: **_c<sub>5</sub>_**)
+4. Track the light source if it is one (Cost: **_O(1)_**)
 
-Create a copygrid so dynamic objects can be placed differently on each grid without having to reset them (Cost: **_c<sub>6</sub>_** * **_O(g)_**).
+5. Create a copygrid so dynamic objects can be placed differently on each grid without having to reset them (Cost: **_O(g)_**).
 
-Create a copyQueue for recursive purposes (Cost: **_c<sub>7</sub>_** * **_O(n)_**).
+6. Create a copyQueue for recursive purposes (Cost: **_O(n)_**).
 
-Recursively call solveLevel with the same grid, same empty spots, but dgoQueue of size **_n - 1_**
+7. Recursively call solveLevel with the same grid, same empty spots (**_m_**), but dgoQueue of size **_n - 1_**
