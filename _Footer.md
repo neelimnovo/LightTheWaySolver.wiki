@@ -1,1 +1,0 @@
-<sup>1</sup> In-game actual names are retrieved from [the wikipedia page](https://en.wikipedia.org/wiki/Prism:_Light_the_Way)
