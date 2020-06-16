@@ -78,6 +78,8 @@ So what possible options do I have to further optimise the solving approach?
 
 * Add human-interaction based solving, where a user will pre-fix the location of some objects (hence reducing the number of iterations by magnitudes of 10 or more for each object pre-fixed).
 
+* If possible, implement parallelism for the solve function so 2-10 threads can be running concurrently.
+
 * If possible, somehow port the entire solving algorithm so it can be used by a quantum computing model, because quantum brute-force is much faster.
 
 * Optimise minor line by line intricacies in the code for the algorithm, so each iteration takes even less time. Of all these steps, step 2, 5 and 6 are particularly costly. Possibly step 2 could be implemented with parallelism to observe a performance benefit. Step 5 could be changed to simply resetting the original grid instead of creating a new one everytime. 
