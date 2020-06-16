@@ -85,11 +85,3 @@ So what possible options do I have to further optimise the solving approach?
 Having received partial answers to my original questions, I will probably focus on implementing the first two optimisations such that I can at least obtain the solution for every level.
 
 
-
-
-***
-
-<sup>1</sup> In-game actual names are retrieved from [the wikipedia page](https://en.wikipedia.org/wiki/Prism:_Light_the_Way)
-
-
-***
